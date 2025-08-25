@@ -5,10 +5,19 @@ import plane from 'src/images/plane.png';
 import { Text } from 'src/ui/text';
 
 import styles from './Article.module.scss';
+import { defaultArticleState } from 'src/constants/articleProps';
 
-export const Article = () => {
+export const Article = ({ params }: { params: typeof defaultArticleState }) => {
 	return (
-		<article className={clsx(styles.article)}>
+		<article
+			className={clsx(styles.article)}
+			style={{
+				fontFamily: params.fontFamilyOption.value,
+				fontSize: parseInt(params.fontSizeOption.value),
+				color: params.fontColor.value,
+				width: params.contentWidth.value === '1394px' ? '800px' : '400px',
+				backgroundColor: params.backgroundColor.value,
+			}}>
 			<Text as='h1' size={45} weight={800} uppercase dynamicLite>
 				Портрет Западной Швейцарии
 			</Text>
