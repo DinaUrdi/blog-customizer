@@ -17,27 +17,29 @@ import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
 
 interface ArticleParamsFormProps {
-	isOpen: boolean;
-	onToggle: () => void;
-	setParams: React.Dispatch<React.SetStateAction<typeof defaultArticleState>>;
-	params: ArticleStateType;
+	setArticleParams: React.Dispatch<
+		React.SetStateAction<typeof defaultArticleState>
+	>;
+	articleParams: ArticleStateType;
 }
 
 export const ArticleParamsForm = ({
-	isOpen,
-	onToggle,
-	setParams,
-	params,
+	setArticleParams,
+	articleParams,
 }: ArticleParamsFormProps) => {
 	const asideRef = useRef<HTMLElement>(null);
-	const [formParams, setFormParams] = useState(params);
+	const [formParams, setFormParams] = useState(articleParams);
+
+	const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
 	useEffect(() => {
-		if (isOpen) setFormParams(params);
-	}, [params]);
+		if (isSideBarOpen) {
+			setFormParams(articleParams);
+		}
+	}, [isSideBarOpen, articleParams]);
 
 	useEffect(() => {
-		if (!isOpen) return;
+		if (!isSideBarOpen) return;
 		const handleClickOutside = (evt: MouseEvent) => {
 			const target = evt.target as HTMLElement;
 			if (
@@ -45,7 +47,7 @@ export const ArticleParamsForm = ({
 				!asideRef.current.contains(target as Node) &&
 				!target.closest('[data-toggle="sidebar"]')
 			) {
-				onToggle();
+				setIsSideBarOpen(false);
 			}
 		};
 		document.addEventListener('mousedown', handleClickOutside);
@@ -53,23 +55,32 @@ export const ArticleParamsForm = ({
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
 		};
-	}, [onToggle]);
+	}, [isSideBarOpen]);
+
+	const handleToggle = () => {
+		setIsSideBarOpen((prev) => !prev);
+	};
 
 	const handleReset = () => {
 		setFormParams(defaultArticleState);
-		setParams(defaultArticleState);
+		setArticleParams(defaultArticleState);
 	};
 
 	const handleApply = () => {
-		setParams(formParams);
+		setArticleParams(formParams);
+		setIsSideBarOpen(false);
 	};
 
 	return (
 		<>
-			<ArrowButton data-toggle='sidebar' isOpen={isOpen} onClick={onToggle} />
+			<ArrowButton
+				data-toggle='sidebar'
+				isOpen={isSideBarOpen}
+				onClick={handleToggle}
+			/>
 			<aside
 				className={clsx(styles.container, {
-					[styles.container_open]: isOpen,
+					[styles.container_open]: isSideBarOpen,
 				})}
 				ref={asideRef}>
 				<form className={styles.form}>

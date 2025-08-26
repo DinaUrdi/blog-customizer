@@ -1,5 +1,3 @@
-import clsx from 'clsx';
-
 // Сообщаем вебпаку, что этот файл использует это изображение.
 import plane from 'src/images/plane.png';
 import { Text } from 'src/ui/text';
@@ -7,16 +5,21 @@ import { Text } from 'src/ui/text';
 import styles from './Article.module.scss';
 import { defaultArticleState } from 'src/constants/articleProps';
 
-export const Article = ({ params }: { params: typeof defaultArticleState }) => {
+export const Article = ({
+	articleParams,
+}: {
+	articleParams: typeof defaultArticleState;
+}) => {
 	return (
 		<article
-			className={clsx(styles.article)}
+			className={styles.article}
 			style={{
-				fontFamily: params.fontFamilyOption.value,
-				fontSize: parseInt(params.fontSizeOption.value),
-				color: params.fontColor.value,
-				width: params.contentWidth.value === '1394px' ? '800px' : '400px',
-				backgroundColor: params.backgroundColor.value,
+				fontFamily: articleParams.fontFamilyOption.value,
+				fontSize: parseInt(articleParams.fontSizeOption.value),
+				color: articleParams.fontColor.value,
+				width:
+					articleParams.contentWidth.value === '1394px' ? '800px' : '400px',
+				backgroundColor: articleParams.backgroundColor.value,
 			}}>
 			<Text as='h1' size={45} weight={800} uppercase dynamicLite>
 				Портрет Западной Швейцарии

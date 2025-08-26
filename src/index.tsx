@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
 import { StrictMode, CSSProperties, useState } from 'react';
-import clsx from 'clsx';
 
 import { Article } from './components/article/Article';
 import { ArticleParamsForm } from './components/article-params-form/ArticleParamsForm';
@@ -13,32 +12,25 @@ const domNode = document.getElementById('root') as HTMLDivElement;
 const root = createRoot(domNode);
 
 const App = () => {
-	const [isSideBarOpen, setIsSideBarOpen] = useState(false);
-	function toggleSideBar() {
-		setIsSideBarOpen(!isSideBarOpen);
-	}
-
-	const [params, setParams] = useState(defaultArticleState);
+	const [articleParams, setArticleParams] = useState(defaultArticleState);
 
 	return (
 		<main
-			className={clsx(styles.main)}
+			className={styles.main}
 			style={
 				{
-					'--font-family': params.fontFamilyOption.value,
-					'--font-size': params.fontSizeOption.value,
-					'--font-color': params.fontColor.value,
-					'--container-width': params.contentWidth.value,
-					'--bg-color': params.backgroundColor.value,
+					'--font-family': articleParams.fontFamilyOption.value,
+					'--font-size': articleParams.fontSizeOption.value,
+					'--font-color': articleParams.fontColor.value,
+					'--container-width': articleParams.contentWidth.value,
+					'--bg-color': articleParams.backgroundColor.value,
 				} as CSSProperties
 			}>
 			<ArticleParamsForm
-				isOpen={isSideBarOpen}
-				onToggle={toggleSideBar}
-				setParams={setParams}
-				params={params}
+				setArticleParams={setArticleParams}
+				articleParams={articleParams}
 			/>
-			<Article params={params} />
+			<Article articleParams={articleParams} />
 		</main>
 	);
 };
